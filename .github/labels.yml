@@ -1,0 +1,24 @@
+- name: S0-security-data
+  color: b60205
+  description: Critical security, secret exposure, or data-loss risk
+- name: S1-deploy
+  color: d73a4a
+  description: Fresh deploy, startup, health, or persistence blocker
+- name: S2-docs-setup
+  color: fbca04
+  description: Documentation, setup, or recoverable configuration defect
+- name: S3-enhancement-upstream
+  color: c5def5
+  description: Enhancement request or behavior owned by upstream
+- name: template-bug
+  color: e99695
+  description: Reproducible defect in this wrapper or template wiring
+- name: user-configuration
+  color: 0075ca
+  description: User-specific topology, variable, network, or integration question
+- name: upstream
+  color: cfd3d7
+  description: Bytebase application behavior owned by the upstream project
+- name: needs-triage
+  color: d4c5f9
+  description: Maintainer review required

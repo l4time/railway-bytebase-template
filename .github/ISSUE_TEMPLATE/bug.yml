@@ -1,0 +1,92 @@
+name: Template bug
+description: Report a reproducible problem with the Bytebase Railway wrapper.
+title: "[Bug]: "
+labels:
+  - template-bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: Do not include passwords, tokens, database URLs, cookies, private keys, environment exports, customer data, or raw secret-bearing logs.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed all secrets and sensitive data from this report.
+          required: true
+        - label: This concerns the template or Railway wiring, not a Bytebase product feature request.
+          required: true
+  - type: input
+    id: template_code
+    attributes:
+      label: Railway template code
+      description: Copy the template code or slug shown on the deploy page; do not include account or project identifiers.
+      placeholder: bytebase-on-railway
+    validations:
+      required: true
+  - type: input
+    id: template_version
+    attributes:
+      label: Template version or wrapper revision
+      description: Repository commit deployed, if available; otherwise write unknown.
+      placeholder: Commit SHA or unknown
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Bytebase image version
+      description: The supported wrapper is pinned to 3.19.1.
+      placeholder: "3.19.1"
+    validations:
+      required: true
+  - type: input
+    id: deploy_date
+    attributes:
+      label: Deploy date
+      description: UTC date of the affected deploy.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: services
+    attributes:
+      label: Railway services
+      description: List service names and types only, for example bytebase app and Postgres. Do not include IDs, URLs, or credentials.
+      placeholder: |
+        - bytebase: application
+        - Postgres: database
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Failure stage
+      options:
+        - Deploy or startup
+        - Health check
+        - First login
+        - Restart or redeploy
+        - Backup or restore documentation
+        - Other template behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and reproduction
+      description: Include steps and sanitized timestamps. State whether each required variable is set, but never include values.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Minimal redacted logs
+      description: Optional. Review every line and replace credentials, URLs, hosts, users, and data with placeholders.
